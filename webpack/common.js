@@ -5,7 +5,10 @@ const MiniCssExtractPlugin = require("mini-css-extract-plugin");
 const CssMinimizerPlugin = require("css-minimizer-webpack-plugin");
 
 module.exports = {
-  entry: "./src/assets/js/main.js",
+  entry: {
+    main: "./src/assets/js/main.js",
+    "not-found": "./src/assets/js/not-found.js",
+  },
   module: {
     rules: [
       {
@@ -39,6 +42,15 @@ module.exports = {
   plugins: [
     new HtmlWebpackPlugin({
       template: "./src/index.html",
+      chunks: ["main"],
+      scriptLoading: "blocking",
+    }),
+    new HtmlWebpackPlugin({
+      template: "./src/404.html",
+      filename: "404.html",
+      chunks: ["not-found"],
+      // Absolute paths, since this page can be served from URLs of any depth.
+      publicPath: "/",
       scriptLoading: "blocking",
     }),
     new MiniCssExtractPlugin({
